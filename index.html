@@ -1,248 +1,355 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ENG0018 conference paper on how hydrogen fuel cells could change the transport industry.">
+  <title>ENG0018 — Hydrogen Fuel Cells</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #1877b9;
+      --cyan: #62d8d3;
+      --pale: #eef7f8;
+      --text: #263746;
+      --white: #ffffff;
+    }
 
-<html>
+    * { box-sizing: border-box; }
 
-  <head> 
-    </head>
-    <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
-    <h1><b>ENG0018 Computer Laboratory 2026/27</b><h1>
-      <h2>Student URN: 7006711</h2>
-<hr>
-      <h2 style=”font-family:calibri:”><b>Conference paper: How Hydrogen Fuel Cells could change the transport industry</b></h2>
-<hr>
-<style>
-        table {
-            font-family: arial, sans-serif;
-            border-collapse: collapse;
-            width: 50%;
-            margin-top: 20px;
-        }
+    html { scroll-behavior: smooth; }
 
-        td, th {
-            border: 1px solid #dddddd;
-            text-align: left;
-            padding: 8px;
-        }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: linear-gradient(135deg, #edf7f8 0%, #f8fbfc 55%, #edf3f8 100%);
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      line-height: 1.7;
+    }
 
-        tr:nth-child(even) {
-            background-color: #dddddd;
-        }
+    .banner {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
 
-        p.ex1 {
-            margin-left: 250px;
-        }
-    </style>
-      <table>
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 48px 24px;
+      text-align: center;
+      border-bottom: 5px solid var(--cyan);
+    }
 
-        <tr>
-            <th><h3>Content</h3></th>
-        </tr>
-       <tr>
-       <td><a href="#Abstract">Abstract</a></td>
-        </tr>
-        <tr>
-            <td><a href="#Introduction">Introduction</a></td>
-        </tr>
-        <tr>
-            <td><a href="#Analysis And Discussion">Analysis and discussion</a></td>
-        </tr>
-        <tr>
-            <td><a href="#Conclusion">Conclusion</a></td>
-        </tr>
-        <tr>
-            <td><a href="#Reference">Reference</a></td>
-        </tr>
-    </table>
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+    }
 
+    .hero p { margin: 6px 0; }
 
-      <hr>
+    .hero .module {
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-       <h3 id="Abstract">Abstract</h3>
-          <pre id="Abstract_InText">
-This conference project will discuss the future of hydrogen power used in transport and the issues that manufacturers 
- are facing. It also describes the benefits and drawbacks of replacing standard fuel systems with hydrogen and which 
-transport methods will benefit the most from it.
-          </pre>
-          <h3 id="Introduction">Introduction</h3>
-          <pre id="Introduction_InText">
-   As the current world advances, many manufacturers and engineers are looking to find a way to replace the 
-  standard petrol and diesel fuel systems which control the majority of todays transport industry. The engineers
-  are looking for a replacement that can reduce the amount of emissions and help to tackle climate change.
-  The biggest competitors to these are Battery-Electric vehicles, and Hydrogen fuel cells. While both use
-  electric motors, a fuel cell uses hydrogen and oxygen to generate electricity, leaving only water as an 
-  emission. However many electric vehicles uses a Lithium Ion battery to produce electricity.
+    .layout {
+      display: grid;
+      grid-template-columns: 240px minmax(0, 820px);
+      gap: 32px;
+      max-width: 1180px;
+      margin: 32px auto;
+      padding: 0 20px;
+      align-items: start;
+    }
 
-Hydrogen Fuel Cell powered vehicles produce zero CO2 emissions, only producing a bi-product of water (H2O.) 
-This trait makes the hydrogen fuel cell seem ideal for a replacement to petrol and diesel supported transport vehicles in a
- battle against climate change. This project is going to state the reasons on why that may not be accurate.
- Hydrogen powered vehicles have issues which make them impractical. Their traits such as energy losses, 
-high costs, limited refuelling infrastructure, storage and competing against battery-electric vehicles are all 
-not yet solved and still need research to be done. Hydrogen fuel cells in mass production would require an entire 
-industry shift towards new infrastructure and engineering designs.
-            
-          </pre>
-      <h3 id="Analysis And Discussion">Analysis And Discussion</h3>
-    <pre id="Analysis_InText">
-  Ships
-Liquified hydrogen and ammonia used as a fuel source currently has the potential to cover 79-91% of current maritime
-transport operations without reducing cargo capacity. However, it may require alternative transport schedules,
- number of ships, more refuelling and/or an improved cargo design. This may cause an increased cost in the production
-of hydrogen powered ships but would greatly reduce the amount of greenhouse gasses released by transport. 
-The MF Hydra is a Norwegian ferry which has already put hydrogen power into use on the waters after first entering service
-in 2023 and has continued since. Now, hydrogen fuel cells are being pushed to appear on larger, heavy-duty operations
-in more harsh conditions. 
-Hydrogen Fuel cells produce zero CO2 emissions and have a significant reduction in noise pollution and loud vibration. These
-factors can affect wildlife in the waters and cause mechanical wear on the ship. They require far less maintenance 
-costs as they don’t require lubricant and air filters as fossil fuel engines require. 
+    .contents {
+      position: sticky;
+      top: 20px;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(16, 42, 67, 0.09);
+      overflow: hidden;
+    }
 
-Aviation
-Aviation companies are looking for alternative fuel sources to jet fuel to reduce emissions. Matthieu Thomas,
-ZEROe aircraft lead architect, believes that hydrogen fuel cells would be a great alternative to jet fuel as
-battery- powered propulsion on larger aircrafts is not currently possible due the following:
-•	Hydrogen fuel cells do not need to be recharged like batteries and can continue producing energy if there 
-is enough hydrogen as fuel.
-•	Multiple fuel cells can be stacked to produce more power meaning they are scalable to large vehicle propulsion.
-•	Fuel cells are silent and reliable reducing maintenance costs.
-Currently, Airbus is working on a concept aircraft which runs on hydrogen and are hoping it will be ready for production
-by 2040. The ZEROe is expected to usae hydrogen fuel cells with gas turbines to create a hybrid-electric propulsion
-system. This would greatly reduce emissions and create new opportunities for the future of aviation.
-Hydrogen fuel cells have also been used for space exploration for far longer. Fancis Thomas Bacon created the first 
-hydrogen-oxygen powered fuel cell in 1932, and it was so effective that it has been used to power satellites 
-and rockets for space exploration, Including Apollo 11.
+    .contents h2 {
+      margin: 0;
+      padding: 16px 20px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 1.05rem;
+    }
 
-      Automotive
-Hydrogen Fuel cell vehicles have very high promise in the automotive industry, especially in public transport, logistics 
-and heavy-duty operations where battery weight and charging times can be limiting to smaller vehicles used for everyday transport. 
-In London hydrogen buses have been used to reduce air pollution and improve air quality. These busses are also far quieter 
-which reduces noise pollution in the city. Having water vapour as their only emission means that they are perfect for 
-reducing exhaust emissions. As infrastructure improves there may be more hydrogen fuelling stations around the uk leading
-to more buses like these to be made.
-Heavy goods Vehicles (HGVs) also look to improve by hydrogen fuel cells for the same reason as busses do as thew weight does not
-effect them however due to the lack of hydrogen refuelling stations around the UK it is not currently viable for mass 
-production. In future Hydrogen powered HGVs would allow UK transport to reduce emissions and pollution significantly without
-hindering performance and efficiency.
-In cars and smaller vehicles there is a much larger challenge due to storage of the hydrogen fuel, cars currently would become 
-less efficient if they were to switch to hydrogen power and still face the challenge in the lack of refuelling stations. 
-However companies are working on solutions. Toyota has created a hydrogen hybrid car which uses hydrogen fuel alongside 
-standard gas which greatly reduces emissions while maintaining the cars efficiency.
+    .contents nav { padding: 8px; }
 
-    </pre>
-       <h3 id="Conclusion">Conclusion</h3>
-          <pre id="Conclusion_InText">
-  Overall the hydrogen fuel cells do not currently have enough infrastructure to be reliable for mass production however they have 
-            significant potential to become a new way of reducing transport emissions. Current projects and research have shown their 
-            success in transport and will continue to be used, hopefully creating a new way to combat pollution and climate change while
-            still being easy to produce and maintain.
-          </pre>
-      <h3 id="Reference">Reference</h3>
-          <pre id="Reference_InText">
-Toyota (n.d.). Toyota mirai | explore the latest range | Toyota UK. [online] Toyota GB. Available at: https://www.toyota.co.uk/
-new-cars/mirai [Accessed 9 Dec. 2026].
+    .contents a {
+      display: block;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      transition: 0.2s ease;
+    }
 
-Wrightbus (2026). Hydrogen Fuel Cell Vehicles and the Future of Clean Transport in the UK. [online] wrightbus.com. Available at: 
-https://wrightbus.com/en-gb/hydrogen-fuel-cell-vehicles-and-the-future-of-clean-transport-in-the-uk [Accessed 9 Dec. 2026].
+    .contents a:hover,
+    .contents a:focus {
+      background: var(--pale);
+      color: var(--blue);
+      transform: translateX(3px);
+    }
 
-  ships-admin (2023). First hydrogen-powered ferry Hydra enters service. [online] Ships Monthly. Available at: 
-https://shipsmonthly.com/news/first-hydrogen-powered-ferry-hydra-enters-service/ [Accessed 8 Dec. 2026].
+    main {
+      min-width: 0;
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(16, 42, 67, 0.09);
+      overflow: hidden;
+    }
 
-Melideo, D. and Desideri, U. (2023). The use of hydrogen as alternative fuel for ship propulsion: A case study of full and partial 
-retrofitting of roll-on/roll-off vessels for short distance routes. International Journal of Hydrogen Energy, [online] 50.
-doi:10.1016/j.ijhydene.2023.10.142.
+    section {
+      padding: 34px 42px;
+      border-bottom: 1px solid #dde8ec;
+      scroll-margin-top: 20px;
+    }
 
-Airbus (2020). Hydrogen fuel cells, explained | airbus. [online] www.airbus.com. Available at: https://www.airbus.com/en/newsroom/news/
-2020-10-hydrogen-fuel-cells-explained [Accessed 8 Dec. 2026].
-          </pre>
-      
-      
-      
-      
-      
-      
-      
-      
-      
-      <!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Last commit time display -->
-<div id="last-updated">Loading last update time...</div>
-<!-- Verify Button -->
-<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
-    Verify Last Modified Time
-</button>
-<script>
+    section:last-of-type { border-bottom: 0; }
+
+    section h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: var(--navy);
+      font-size: 1.65rem;
+    }
+
+    section h2::before {
+      content: "";
+      width: 5px;
+      height: 32px;
+      border-radius: 4px;
+      background: var(--cyan);
+    }
+
+    .text {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .references .text {
+      font-size: 0.92rem;
+      overflow-wrap: anywhere;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 24px 42px;
+      padding: 16px 0;
+      border-top: 1px solid #dde8ec;
+      border-bottom: 1px solid #dde8ec;
+    }
+
+    .stat {
+      flex: 1;
+      min-width: 180px;
+      background: var(--pale);
+      border-radius: 10px;
+      padding: 12px 16px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .footer-tools {
+      padding: 8px 42px 28px;
+      text-align: center;
+    }
+
+    #last-updated { margin-bottom: 14px; }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--white);
+      padding: 11px 18px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(24, 119, 185, 0.22);
+    }
+
+    button:hover { background: #126398; }
+
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      .contents { position: static; }
+      .contents nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero { padding: 32px 16px; }
+      section { padding: 28px 20px; }
+      .stats { margin: 20px 20px; }
+      .footer-tools { padding: 8px 20px 24px; }
+      .contents nav { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <img class="banner" src="WebBanner2026.png" alt="ENG0018 Computer Laboratory 2026/27 banner">
+
+  <header class="hero">
+    <p class="module">ENG0018 Computer Laboratory 2026/27</p>
+    <h1>Hydrogen Fuel Cells</h1>
+    <p>How they could change the transport industry</p>
+    <p><strong>Student URN:</strong> 7006711</p>
+  </header>
+
+  <div class="layout">
+    <aside class="contents">
+      <h2>Contents</h2>
+      <nav aria-label="Conference paper sections">
+        <a href="#Abstract">Abstract</a>
+        <a href="#Introduction">Introduction</a>
+        <a href="#Analysis">Analysis &amp; Discussion</a>
+        <a href="#Conclusion">Conclusion</a>
+        <a href="#Reference">References</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="Abstract">
+        <h2>Abstract</h2>
+        <pre class="text" id="Abstract_InText">This conference project will discuss the future of hydrogen power used in transport and the issues that manufacturers are facing. It also describes the benefits and drawbacks of replacing standard fuel systems with hydrogen and which transport methods will benefit the most from it.</pre>
+      </section>
+
+      <section id="Introduction">
+        <h2>Introduction</h2>
+        <pre class="text" id="Introduction_InText">As the current world advances, many manufacturers and engineers are looking to find a way to replace the standard petrol and diesel fuel systems which control the majority of today's transport industry. The engineers are looking for a replacement that can reduce the amount of emissions and help to tackle climate change.
+
+The biggest competitors to these are battery-electric vehicles and hydrogen fuel cells. While both use electric motors, a fuel cell uses hydrogen and oxygen to generate electricity, leaving only water as an emission. However, many electric vehicles use a lithium-ion battery to produce electricity.
+
+Hydrogen fuel cell powered vehicles produce zero CO₂ emissions, only producing a by-product of water (H₂O). This trait makes hydrogen fuel cells seem ideal as a replacement for petrol and diesel transport vehicles in a battle against climate change. This project will state the reasons why that may not be accurate.
+
+Hydrogen powered vehicles have issues that make them impractical. Their traits, such as energy losses, high costs, limited refuelling infrastructure, storage and competition against battery-electric vehicles, are all yet to be solved and still require further research. Hydrogen fuel cells in mass production would require an entire industry shift towards new infrastructure and engineering designs.</pre>
+      </section>
+
+      <section id="Analysis">
+        <h2>Analysis &amp; Discussion</h2>
+        <pre class="text" id="Analysis_InText"><strong>Ships</strong>
+
+Liquefied hydrogen and ammonia used as a fuel source currently have the potential to cover 79–91% of current maritime transport operations without reducing cargo capacity. However, this may require alternative transport schedules, more ships, more refuelling and/or an improved cargo design. This could increase the cost of hydrogen-powered ship production, but it would greatly reduce the greenhouse gases released by transport.
+
+The MF Hydra is a Norwegian ferry that has already put hydrogen power into use on the water after entering service in 2023 and has continued to operate since. Hydrogen fuel cells are now being developed for larger, heavy-duty operations in harsher conditions.
+
+Hydrogen fuel cells produce zero CO₂ emissions and significantly reduce noise pollution and vibration. These factors can affect wildlife and cause mechanical wear on ships. They require less maintenance because they do not require lubricants and air filters, as fossil fuel engines do.
+
+<strong>Aviation</strong>
+
+Aviation companies are looking for alternative fuel sources to jet fuel to reduce emissions. Matthieu Thomas, ZEROe aircraft lead architect, believes hydrogen fuel cells could provide a great alternative because battery-powered propulsion on larger aircraft is not currently possible:
+
+• Hydrogen fuel cells do not need to be recharged like batteries and can continue producing energy while hydrogen fuel is available.
+• Multiple fuel cells can be stacked to produce more power, making them scalable for large vehicle propulsion.
+• Fuel cells are quiet and reliable, which can reduce maintenance costs.
+
+Currently, Airbus is working on a concept aircraft that runs on hydrogen and hopes it will be ready for production by 2040. The ZEROe is expected to use hydrogen fuel cells with gas turbines to create a hybrid-electric propulsion system. This would greatly reduce emissions and create new opportunities for aviation.
+
+Hydrogen fuel cells have also been used for space exploration for far longer. Francis Thomas Bacon created the first hydrogen-oxygen fuel cell in 1932, and it proved so effective that it has been used to power satellites and rockets, including the Apollo 11 mission.
+
+<strong>Automotive</strong>
+
+Hydrogen fuel cell vehicles have high potential in the automotive industry, especially in public transport, logistics and heavy-duty operations where battery weight and charging times can limit vehicles used for everyday transport.
+
+In London, hydrogen buses have been used to reduce air pollution and improve air quality. These buses are quieter and use water vapour as their only emission, making them suitable for reducing exhaust pollution. As infrastructure improves, more hydrogen fuelling stations may lead to more buses of this type being developed.
+
+Heavy goods vehicles (HGVs) could improve with hydrogen fuel cells for the same reasons as buses. Hydrogen storage does not greatly affect their performance, but the lack of hydrogen refuelling stations across the UK means it is not currently viable for mass production. In the future, hydrogen-powered HGVs could allow UK transport to reduce emissions and pollution significantly without hindering performance or efficiency.
+
+In cars and smaller vehicles, storage presents a much larger challenge. Cars may become less efficient if they switch to hydrogen and still face a lack of refuelling stations. However, companies are working on solutions. Toyota has created a hydrogen hybrid car that uses hydrogen fuel alongside conventional fuel, greatly reducing emissions while maintaining efficiency.</pre>
+      </section>
+
+      <section id="Conclusion">
+        <h2>Conclusion</h2>
+        <pre class="text" id="Conclusion_InText">Overall, hydrogen fuel cells do not currently have enough infrastructure to be reliable for mass production. However, they have significant potential to become a new way of reducing transport emissions. Current projects and research have shown their success in transport and will continue to develop them, hopefully creating a new way to combat pollution and climate change while remaining practical to produce and maintain.</pre>
+      </section>
+
+      <section class="references" id="Reference">
+        <h2>References</h2>
+        <pre class="text" id="Reference_InText">Toyota (n.d.). Toyota Mirai | Explore the latest range | Toyota UK. [Online] Toyota GB. Available at: https://www.toyota.co.uk/new-cars/mirai [Accessed 9 Dec. 2026].
+
+Wrightbus (2026). Hydrogen Fuel Cell Vehicles and the Future of Clean Transport in the UK. [Online] Wrightbus.com. Available at: https://wrightbus.com/en-gb/hydrogen-fuel-cell-vehicles-and-the-future-of-clean-transport-in-the-uk [Accessed 9 Dec. 2026].
+
+Ships-admin (2023). First hydrogen-powered ferry Hydra enters service. [Online] Ships Monthly. Available at: https://shipsmonthly.com/news/first-hydrogen-powered-ferry-hydra-enters-service/ [Accessed 8 Dec. 2026].
+
+Melideo, D. and Desideri, U. (2023). The use of hydrogen as alternative fuel for ship propulsion: A case study of full and partial retrofitting of roll-on/roll-off vessels for short distance routes. International Journal of Hydrogen Energy, 50. doi:10.1016/j.ijhydene.2023.10.142.
+
+Airbus (2020). Hydrogen fuel cells, explained | Airbus. [Online] Airbus. Available at: https://www.airbus.com/en/newsroom/news/2020-10-hydrogen-fuel-cells-explained [Accessed 8 Dec. 2026].</pre>
+      </section>
+
+      <div class="stats">
+        <div class="stat" id="totalWordCount">Calculating word count...</div>
+      </div>
+
+      <div class="footer-tools">
+        <div id="last-updated">Loading last update time...</div>
+        <button type="button" onclick="verifyLastUpdatedTime()">Verify Last Modified Time</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
     async function getLastUpdatedTime() {
-        const username = 'FEPSFY7006711';
-        const repo = 'FY7006711';
-       
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
-        try {
-            const response = await fetch(url, {
-                method: 'GET',
-                headers: {
-                    'Accept': 'application/vnd.github.v3+json',
-                }
-            });
-            if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
-            }
-            const commits = await response.json();
-            if (commits && commits.length > 0) {
-                const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
-                // Displaying the time on load
-                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
-            } else {
-                document.getElementById('last-updated').innerText = 'No commits found in the repository.';
-            }
-        } catch (error) {
-            console.error('Error fetching the last updated time:', error);
-            document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+      const url = 'https://api.github.com/repos/FEPSFY7006711/FY7006711/commits';
+      try {
+        const response = await fetch(url, {
+          headers: { 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!response.ok) throw new Error(`Error fetching data: ${response.status}`);
+
+        const commits = await response.json();
+        if (commits.length > 0) {
+          const lastCommitDate = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+        } else {
+          document.getElementById('last-updated').innerText = 'No commits found in the repository.';
         }
+      } catch (error) {
+        document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
+      }
     }
-    // Function to verify the last update time by re-fetching it from the API
+
     async function verifyLastUpdatedTime() {
-        document.getElementById('last-updated').innerText = 'Verifying...';
-        await getLastUpdatedTime();
-        alert("Last modified time has been successfully verified from GitHub API.");
+      document.getElementById('last-updated').innerText = 'Verifying...';
+      await getLastUpdatedTime();
+      alert('Last modified time has been successfully verified from GitHub API.');
     }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
-</script>
 
+    function displayWordCount(sectionId) {
+      const text = document.getElementById(sectionId).textContent;
+      return text.trim().split(/\s+/).filter(Boolean).length;
+    }
 
- <!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Word count function ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
-<!-- Placeholder for total word count -->
-<p id="totalWordCount"></p>
-<hr>
-<script>
-  // Function to calculate and display word count for a specified section
-  function displayWordCount(sectionId, outputId) {
-    // Get the text content from the specified section
-    const text = document.getElementById(sectionId).textContent;
-    // Split text into words based on spaces and filter out any empty strings
-    const wordArray = text.trim().split(/\s+/);
-    // Count the words
-    const wordCount = wordArray.length;
-    // Return the word count for summing purposes
-    return wordCount;
-  }
-  // Function to calculate and display total word count from selected sections
-  function displayTotalWordCount() {
-    // Calculate word count for each section and accumulate the total
-    const IntroductionCount = displayWordCount("Introduction_InText");
-    const AnalysisCount = displayWordCount("Analysis_InText");
-    const ConclusionCount = displayWordCount("Conclusion_InText")
-    const ReferenceCount = displayWordCount("Reference_InText")
-    // Calculate the sum of all selected sections
-    const totalWordCount = IntroductionCount + AnalysisCount + ReferenceCount + ConclusionCount;
-    // Display the total word count
-    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-  }
-  // Run the function for specific sections and display total count when the page loads
-  window.onload = displayTotalWordCount;
-</script>
-</html> 
-     
+    function displayTotalWordCount() {
+      const total = displayWordCount('Introduction_InText')
+        + displayWordCount('Analysis_InText')
+        + displayWordCount('Conclusion_InText')
+        + displayWordCount('Reference_InText');
+      document.getElementById('totalWordCount').innerText = `Total word count: ${total}`;
+    }
+
+    window.onload = function () {
+      getLastUpdatedTime();
+      displayTotalWordCount();
+    };
+  </script>
+</body>
+</html>
