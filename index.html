@@ -235,6 +235,29 @@
       .contents nav { grid-template-columns: 1fr; }
       .screenshot { padding: 16px; }
     }
+    main {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+section {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(16, 42, 67, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(16, 42, 67, 0.09);
+  padding: 38px 44px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(16, 42, 67, 0.13);
+}
   </style>
 </head>
 <body>
