@@ -3,28 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ENG0018 conference paper on how hydrogen fuel cells could change the transport industry.">
+  <meta name="description" content="ENG0018 conference paper on hydrogen fuel cells and the future of transport.">
   <title>ENG0018 — Hydrogen Fuel Cells</title>
   <style>
     :root {
       --navy: #102a43;
+      --navy-2: #163b60;
       --blue: #1877b9;
       --cyan: #62d8d3;
       --pale: #eef7f8;
       --text: #263746;
+      --muted: #62788a;
       --white: #ffffff;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       color: var(--text);
-      background: linear-gradient(135deg, #edf7f8 0%, #f8fbfc 55%, #edf3f8 100%);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(98, 216, 211, 0.16), transparent 24rem),
+        linear-gradient(135deg, #edf7f8 0%, #f8fbfc 55%, #edf3f8 100%);
       font-family: "Segoe UI", Calibri, Arial, sans-serif;
-      line-height: 1.7;
+      line-height: 1.72;
     }
 
     .banner {
@@ -32,28 +35,46 @@
       max-height: 300px;
       object-fit: cover;
       display: block;
+      border-bottom: 1px solid rgba(255,255,255,.8);
     }
 
     .hero {
-      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
       color: var(--white);
-      padding: 48px 24px;
+      padding: 54px 24px;
       text-align: center;
       border-bottom: 5px solid var(--cyan);
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(2rem, 5vw, 3.5rem);
-      line-height: 1.15;
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border: 2px solid rgba(98, 216, 211, 0.25);
+      border-radius: 50%;
     }
 
-    .hero p { margin: 6px 0; }
+    .hero::before { left: -70px; top: -90px; }
+    .hero::after { right: -65px; bottom: -110px; }
+
+    .hero h1 {
+      position: relative;
+      margin: 0 0 8px;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p { position: relative; margin: 7px 0; }
 
     .hero .module {
       color: var(--cyan);
-      font-weight: 700;
-      letter-spacing: 0.08em;
+      font-weight: 800;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
@@ -62,7 +83,7 @@
       grid-template-columns: 240px minmax(0, 820px);
       gap: 32px;
       max-width: 1180px;
-      margin: 32px auto;
+      margin: 36px auto;
       padding: 0 20px;
       align-items: start;
     }
@@ -70,16 +91,18 @@
     .contents {
       position: sticky;
       top: 20px;
-      background: var(--white);
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(16, 42, 67, 0.09);
+      background: rgba(255,255,255,.94);
+      border: 1px solid rgba(16,42,67,.06);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(16,42,67,.11);
       overflow: hidden;
+      backdrop-filter: blur(8px);
     }
 
     .contents h2 {
       margin: 0;
-      padding: 16px 20px;
-      background: var(--blue);
+      padding: 17px 20px;
+      background: linear-gradient(135deg, var(--blue), #126398);
       color: var(--white);
       font-size: 1.05rem;
     }
@@ -92,26 +115,30 @@
       text-decoration: none;
       padding: 10px 12px;
       border-radius: 8px;
-      transition: 0.2s ease;
+      border-left: 3px solid transparent;
+      transition: .2s ease;
     }
 
     .contents a:hover,
     .contents a:focus {
       background: var(--pale);
       color: var(--blue);
+      border-left-color: var(--cyan);
       transform: translateX(3px);
+      outline: none;
     }
 
     main {
       min-width: 0;
-      background: var(--white);
-      border-radius: 14px;
-      box-shadow: 0 10px 30px rgba(16, 42, 67, 0.09);
+      background: rgba(255,255,255,.97);
+      border: 1px solid rgba(16,42,67,.07);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(16,42,67,.11);
       overflow: hidden;
     }
 
     section {
-      padding: 34px 42px;
+      padding: 38px 44px;
       border-bottom: 1px solid #dde8ec;
       scroll-margin-top: 20px;
     }
@@ -122,86 +149,111 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin: 0 0 18px;
+      margin: 0 0 20px;
       color: var(--navy);
-      font-size: 1.65rem;
+      font-size: clamp(1.45rem, 3vw, 1.8rem);
     }
 
     section h2::before {
       content: "";
-      width: 5px;
-      height: 32px;
-      border-radius: 4px;
-      background: var(--cyan);
+      width: 6px;
+      height: 34px;
+      border-radius: 6px;
+      background: linear-gradient(var(--cyan), var(--blue));
+      flex: 0 0 auto;
     }
 
     .text {
       margin: 0;
       white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .screenshot {
+      margin: 0;
+      padding: 30px;
+      background: linear-gradient(135deg, #eaf7f7, #f5f9fc);
+      border-bottom: 1px solid #dde8ec;
+      text-align: center;
+    }
+
+    .screenshot img {
+      display: block;
+      max-width: 100%;
+      max-height: 520px;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid rgba(16,42,67,.12);
+      box-shadow: 0 16px 38px rgba(16,42,67,.18);
+    }
+
+    .screenshot figcaption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: .92rem;
     }
 
     .references .text {
-      font-size: 0.92rem;
+      font-size: .92rem;
       overflow-wrap: anywhere;
     }
 
     .stats {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin: 24px 42px;
-      padding: 16px 0;
+      margin: 24px 44px;
       border-top: 1px solid #dde8ec;
       border-bottom: 1px solid #dde8ec;
+      padding: 16px 0;
     }
 
     .stat {
       flex: 1;
-      min-width: 180px;
-      background: var(--pale);
-      border-radius: 10px;
-      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--pale), #dfeff3);
+      border: 1px solid rgba(24,119,185,.08);
+      border-radius: 12px;
+      padding: 14px 16px;
       text-align: center;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--navy);
     }
 
     .footer-tools {
-      padding: 8px 42px 28px;
+      padding: 8px 44px 30px;
       text-align: center;
     }
 
-    #last-updated { margin-bottom: 14px; }
+    #last-updated { margin-bottom: 14px; color: var(--muted); }
 
     button {
       border: 0;
       border-radius: 999px;
-      background: var(--blue);
+      background: linear-gradient(135deg, var(--blue), #126398);
       color: var(--white);
-      padding: 11px 18px;
+      padding: 12px 20px;
       font: inherit;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(24, 119, 185, 0.22);
+      box-shadow: 0 8px 20px rgba(24,119,185,.24);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    button:hover { background: #126398; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(24,119,185,.30); }
+    button:active { transform: translateY(0); }
 
     @media (max-width: 850px) {
       .layout { grid-template-columns: 1fr; }
       .contents { position: static; }
-      .contents nav {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .contents nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
     }
 
     @media (max-width: 520px) {
-      .hero { padding: 32px 16px; }
-      section { padding: 28px 20px; }
-      .stats { margin: 20px 20px; }
+      .hero { padding: 38px 16px; }
+      section { padding: 30px 20px; }
+      .stats { margin: 20px; }
       .footer-tools { padding: 8px 20px 24px; }
       .contents nav { grid-template-columns: 1fr; }
+      .screenshot { padding: 16px; }
     }
   </style>
 </head>
@@ -228,71 +280,74 @@
     </aside>
 
     <main>
+      <figure class="screenshot">
+        <img src="Screenshot%202026-12-08%20183509.png" alt="Project screenshot">
+        <figcaption>Project screenshot</figcaption>
+      </figure>
+
       <section id="Abstract">
         <h2>Abstract</h2>
-        <pre class="text" id="Abstract_InText">This conference project will discuss the future of hydrogen power used in transport and the issues that manufacturers are facing. It also describes the benefits and drawbacks of replacing standard fuel systems with hydrogen and which transport methods will benefit the most from it.</pre>
+        <pre class="text" id="Abstract_InText">This conference project discusses the future of hydrogen power in transport and the issues manufacturers face. It also describes the benefits and drawbacks of replacing standard fuel systems with hydrogen and identifies which transport methods could benefit most from the technology.</pre>
       </section>
 
       <section id="Introduction">
         <h2>Introduction</h2>
-        <pre class="text" id="Introduction_InText">As the current world advances, many manufacturers and engineers are looking to find a way to replace the standard petrol and diesel fuel systems which control the majority of today's transport industry. The engineers are looking for a replacement that can reduce the amount of emissions and help to tackle climate change.
+        <pre class="text" id="Introduction_InText">As the world advances, manufacturers and engineers are looking for ways to replace standard petrol and diesel systems that dominate today's transport industry. Engineers need replacements that can reduce emissions and help tackle climate change.
 
-The biggest competitors to these are battery-electric vehicles and hydrogen fuel cells. While both use electric motors, a fuel cell uses hydrogen and oxygen to generate electricity, leaving only water as an emission. However, many electric vehicles use a lithium-ion battery to produce electricity.
+The biggest alternatives are battery-electric vehicles and hydrogen fuel cells. Both use electric motors, but a fuel cell uses hydrogen and oxygen to generate electricity and produces water as an emission. Battery-electric vehicles instead store electricity in lithium-ion batteries.
 
-Hydrogen fuel cell powered vehicles produce zero CO₂ emissions, only producing a by-product of water (H₂O). This trait makes hydrogen fuel cells seem ideal as a replacement for petrol and diesel transport vehicles in a battle against climate change. This project will state the reasons why that may not be accurate.
+Hydrogen fuel cell vehicles produce zero CO₂ emissions and leave water as a by-product. This makes hydrogen fuel cells appear to be an ideal replacement for petrol and diesel, although hydrogen production, storage and distribution present substantial challenges.
 
-Hydrogen powered vehicles have issues that make them impractical. Their traits, such as energy losses, high costs, limited refuelling infrastructure, storage and competition against battery-electric vehicles, are all yet to be solved and still require further research. Hydrogen fuel cells in mass production would require an entire industry shift towards new infrastructure and engineering designs.</pre>
+Hydrogen-powered vehicles face energy losses, high costs, limited refuelling infrastructure, difficult storage and strong competition from battery-electric vehicles. Hydrogen fuel cells may therefore require a major shift in infrastructure and engineering design before becoming practical for mass production.</pre>
       </section>
 
       <section id="Analysis">
         <h2>Analysis &amp; Discussion</h2>
         <pre class="text" id="Analysis_InText"><strong>Ships</strong>
 
-Liquefied hydrogen and ammonia used as a fuel source currently have the potential to cover 79–91% of current maritime transport operations without reducing cargo capacity. However, this may require alternative transport schedules, more ships, more refuelling and/or an improved cargo design. This could increase the cost of hydrogen-powered ship production, but it would greatly reduce the greenhouse gases released by transport.
+Liquefied hydrogen and ammonia could potentially cover 79–91% of current maritime transport operations without reducing cargo capacity. However, alternative transport schedules, additional ships or improved cargo design may increase costs and reduce some environmental benefits.
 
-The MF Hydra is a Norwegian ferry that has already put hydrogen power into use on the water after entering service in 2023 and has continued to operate since. Hydrogen fuel cells are now being developed for larger, heavy-duty operations in harsher conditions.
+The MF Hydra is a Norwegian ferry that entered hydrogen-powered service in 2023 and has continued to operate. Hydrogen fuel cells are now also being developed for larger, heavy-duty operations in harsh conditions.
 
-Hydrogen fuel cells produce zero CO₂ emissions and significantly reduce noise pollution and vibration. These factors can affect wildlife and cause mechanical wear on ships. They require less maintenance because they do not require lubricants and air filters, as fossil fuel engines do.
+Fuel cells produce zero CO₂ emissions and can significantly reduce noise pollution and vibration. These factors protect wildlife and reduce mechanical wear. Hydrogen systems may also require less maintenance because they do not need lubricants and air filters in the same way that fossil-fuel engines do.
 
 <strong>Aviation</strong>
 
-Aviation companies are looking for alternative fuel sources to jet fuel to reduce emissions. Matthieu Thomas, ZEROe aircraft lead architect, believes hydrogen fuel cells could provide a great alternative because battery-powered propulsion on larger aircraft is not currently possible:
+Aviation companies are seeking alternatives to jet fuel to reduce emissions. Airbus is developing hydrogen concepts that could be ready for production by 2040. ZEROe concepts may use hydrogen fuel cells alongside gas turbines in a hybrid-electric propulsion system.
 
-• Hydrogen fuel cells do not need to be recharged like batteries and can continue producing energy while hydrogen fuel is available.
-• Multiple fuel cells can be stacked to produce more power, making them scalable for large vehicle propulsion.
-• Fuel cells are quiet and reliable, which can reduce maintenance costs.
+• Hydrogen fuel cells do not need to recharge in the same way as batteries and can continue producing energy while hydrogen is available.
+• Multiple fuel cells can be stacked to produce more power, making them scalable for large propulsion systems.
+• Fuel cells operate quietly and reliably, which may reduce maintenance costs.
 
-Currently, Airbus is working on a concept aircraft that runs on hydrogen and hopes it will be ready for production by 2040. The ZEROe is expected to use hydrogen fuel cells with gas turbines to create a hybrid-electric propulsion system. This would greatly reduce emissions and create new opportunities for aviation.
-
-Hydrogen fuel cells have also been used for space exploration for far longer. Francis Thomas Bacon created the first hydrogen-oxygen fuel cell in 1932, and it proved so effective that it has been used to power satellites and rockets, including the Apollo 11 mission.
+Hydrogen fuel cells have also supported space exploration. Francis Thomas Bacon created the first hydrogen–oxygen fuel cell in 1932, and it was later used to power satellites and rockets, including the Apollo 11 mission.
 
 <strong>Automotive</strong>
 
-Hydrogen fuel cell vehicles have high potential in the automotive industry, especially in public transport, logistics and heavy-duty operations where battery weight and charging times can limit vehicles used for everyday transport.
+Hydrogen fuel cell vehicles have strong potential in public transport, logistics and heavy-duty operations where battery weight and charging time can limit everyday use.
 
-In London, hydrogen buses have been used to reduce air pollution and improve air quality. These buses are quieter and use water vapour as their only emission, making them suitable for reducing exhaust pollution. As infrastructure improves, more hydrogen fuelling stations may lead to more buses of this type being developed.
+Hydrogen buses used in London help reduce air pollution and improve air quality. They operate quietly and emit water vapour, making them suitable for reducing urban exhaust pollution. A wider refuelling network could support further development.
 
-Heavy goods vehicles (HGVs) could improve with hydrogen fuel cells for the same reasons as buses. Hydrogen storage does not greatly affect their performance, but the lack of hydrogen refuelling stations across the UK means it is not currently viable for mass production. In the future, hydrogen-powered HGVs could allow UK transport to reduce emissions and pollution significantly without hindering performance or efficiency.
+Heavy goods vehicles could benefit for the same reasons as buses. Hydrogen storage does not greatly affect performance, but the shortage of refuelling stations across the UK currently limits mass production.
 
-In cars and smaller vehicles, storage presents a much larger challenge. Cars may become less efficient if they switch to hydrogen and still face a lack of refuelling stations. However, companies are working on solutions. Toyota has created a hydrogen hybrid car that uses hydrogen fuel alongside conventional fuel, greatly reducing emissions while maintaining efficiency.</pre>
+In smaller cars, storage presents a larger challenge. Switching to hydrogen may reduce efficiency and still leaves drivers with too few convenient refuelling stations. Toyota, however, has developed a hydrogen hybrid car that combines hydrogen fuel with conventional fuel and reduces emissions while maintaining efficiency.</pre>
       </section>
 
       <section id="Conclusion">
         <h2>Conclusion</h2>
-        <pre class="text" id="Conclusion_InText">Overall, hydrogen fuel cells do not currently have enough infrastructure to be reliable for mass production. However, they have significant potential to become a new way of reducing transport emissions. Current projects and research have shown their success in transport and will continue to develop them, hopefully creating a new way to combat pollution and climate change while remaining practical to produce and maintain.</pre>
+        <pre class="text" id="Conclusion_InText">Overall, hydrogen fuel cells do not currently have enough infrastructure to support reliable mass production. However, they have significant potential to become a new way of reducing transport emissions. Current projects and research demonstrate success in transport and may continue to develop hydrogen systems, creating a practical way to combat pollution and climate change.</pre>
       </section>
 
       <section class="references" id="Reference">
         <h2>References</h2>
-        <pre class="text" id="Reference_InText">Toyota (n.d.). Toyota Mirai | Explore the latest range | Toyota UK. [Online] Toyota GB. Available at: https://www.toyota.co.uk/new-cars/mirai [Accessed 9 Dec. 2026].
+        <pre class="text" id="Reference_InText">Toyota (n.d.). Toyota Mirai | Explore the latest range | Toyota UK. https://www.toyota.co.uk/new-cars/mirai
 
-Wrightbus (2026). Hydrogen Fuel Cell Vehicles and the Future of Clean Transport in the UK. [Online] Wrightbus.com. Available at: https://wrightbus.com/en-gb/hydrogen-fuel-cell-vehicles-and-the-future-of-clean-transport-in-the-uk [Accessed 9 Dec. 2026].
+Wrightbus (2026). Hydrogen Fuel Cell Vehicles and the Future of Clean Transport in the UK. https://wrightbus.com/en-gb/hydrogen-fuel-cell-vehicles-and-the-future-of-clean-transport-in-the-uk/
 
-Ships-admin (2023). First hydrogen-powered ferry Hydra enters service. [Online] Ships Monthly. Available at: https://shipsmonthly.com/news/first-hydrogen-powered-ferry-hydra-enters-service/ [Accessed 8 Dec. 2026].
+Ships-admin (2023). First hydrogen-powered ferry Hydra enters service. https://shipsmonthly.com/news/first-hydrogen-powered-ferry-hydra-enters-service/
 
-Melideo, D. and Desideri, U. (2023). The use of hydrogen as alternative fuel for ship propulsion: A case study of full and partial retrofitting of roll-on/roll-off vessels for short distance routes. International Journal of Hydrogen Energy, 50. doi:10.1016/j.ijhydene.2023.10.142.
+Melideo, D. and Desideri, U. (2023). The use of hydrogen as alternative fuel for ship propulsion. International Journal of Hydrogen Energy, 50.
 
-Airbus (2020). Hydrogen fuel cells, explained | Airbus. [Online] Airbus. Available at: https://www.airbus.com/en/newsroom/news/2020-10-hydrogen-fuel-cells-explained [Accessed 8 Dec. 2026].</pre>
+Airbus (2020). Hydrogen fuel cells, explained | Airbus. https://www.airbus.com/en/newsroom/news/2020-10-hydrogen-fuel-cells-explained</pre>
       </section>
 
       <div class="stats">
@@ -310,15 +365,12 @@ Airbus (2020). Hydrogen fuel cells, explained | Airbus. [Online] Airbus. Availab
     async function getLastUpdatedTime() {
       const url = 'https://api.github.com/repos/FEPSFY7006711/FY7006711/commits';
       try {
-        const response = await fetch(url, {
-          headers: { 'Accept': 'application/vnd.github.v3+json' }
-        });
+        const response = await fetch(url, { headers: { 'Accept': 'application/vnd.github.v3+json' } });
         if (!response.ok) throw new Error(`Error fetching data: ${response.status}`);
-
         const commits = await response.json();
         if (commits.length > 0) {
-          const lastCommitDate = new Date(commits[0].commit.committer.date);
-          document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+          const date = new Date(commits[0].commit.committer.date);
+          document.getElementById('last-updated').innerText = `Last Modified Time: ${date.toLocaleString()}`;
         } else {
           document.getElementById('last-updated').innerText = 'No commits found in the repository.';
         }
